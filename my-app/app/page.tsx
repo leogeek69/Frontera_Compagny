@@ -1,12 +1,14 @@
 import { Flex, Box } from "@chakra-ui/react";
 import Logo from "./components/logo/logo";
 import MenuLinks from "./components/header/header";
+import ScamDatingAd from "./components/pub/date";
+import ScamPokerAd from "./components/pub/poker";
 
 function Home() {
   return (
-    <Box as="header" position="sticky" top="4" zIndex="sticky" px="4">
-    <Flex
-      as="nav"
+    <><Box as="header" position="sticky" top="4" zIndex="sticky" px="4">
+      <Flex
+        as="nav"
         align="center"
         justify="space-between"
         gap="6"
@@ -21,15 +23,17 @@ function Home() {
         borderWidth="1px"
         borderColor="border.muted"
         shadow="xl"
-    >
-      <Logo />
+      >
+        <Logo />
 
-      {/* Desktop Menu */}
-      <Box display={{ base: "none", md: "block" }}>
-        <MenuLinks />
-      </Box>
-    </Flex>
-    </Box>
+        {/* Desktop Menu */}
+        <Box display={{ base: "none", md: "block" }}>
+          <MenuLinks />
+        </Box>
+      </Flex>
+        {/* <ScamPokerAd />
+        <ScamDatingAd /> */}
+      </Box></>
   );
 }
 
