@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { Provider } from "./components/provider";
 
 export const metadata: Metadata = {
-  title: "Mon site",
-  description: "Description du site",
+  title: "Nuit de l'info - Fontera",
+  description: "Sujet 2026 musée",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
