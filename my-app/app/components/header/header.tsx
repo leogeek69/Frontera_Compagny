@@ -1,10 +1,11 @@
-import { HStack, VStack, Link, Button } from "@chakra-ui/react";
+import { HStack, VStack, Link } from "@chakra-ui/react";
+import NextLink from "next/link";
 
 const links = [
-  { name: "Santé", href: "#health" },
-  { name: "Espace", href: "#space" },
-  { name: "Numérique", href: "#numeric" },
-  { name: "Environnement", href: "#environment" },
+  { name: "Santé", href: "/sante" },
+  { name: "Espace", href: "/espace" },
+  { name: "Numérique", href: "/numerique" },
+  { name: "Environnement", href: "/environnement" },
 ];
 
 const MenuLinks = ({ isMobile = false }) => {
@@ -15,7 +16,7 @@ const MenuLinks = ({ isMobile = false }) => {
       {links.map((link) => (
         <Link
           key={link.name}
-          href={link.href}
+          asChild
           fontWeight="medium"
           color="blue.600"
           _hover={{
@@ -24,7 +25,7 @@ const MenuLinks = ({ isMobile = false }) => {
           }}
           transition="color 0.2s ease"
         >
-          {link.name}
+          <NextLink href={link.href}>{link.name}</NextLink>
         </Link>
       ))}
     </LinkComponent>

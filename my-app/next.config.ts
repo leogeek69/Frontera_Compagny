@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      { source: "/health", destination: "/sante", permanent: true },
+      { source: "/space", destination: "/espace", permanent: true },
+      { source: "/numeric", destination: "/numerique", permanent: true },
+      { source: "/environment", destination: "/environnement", permanent: true },
+      { source: "/accueil", destination: "/", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -1,25 +1,26 @@
 import { Box, Flex, Text, Image, SimpleGrid } from "@chakra-ui/react";
+import NextLink from "next/link";
 import ScamPokerAd from "../pub/poker";
 
 const WINGS = [
   {
     name: "Santé",
-    href: "#health",
+    href: "/sante",
     description: "Les œuvres et initiatives qui réinventent le soin et le bien-être.",
   },
   {
     name: "Espace",
-    href: "#space",
+    href: "/espace",
     description: "Une galerie tournée vers les étoiles et les grandes conquêtes.",
   },
   {
     name: "Numérique",
-    href: "#numeric",
+    href: "/numerique",
     description: "L'aile consacrée aux technologies qui façonnent notre époque.",
   },
   {
     name: "Environnement",
-    href: "#environment",
+    href: "/environnement",
     description: "Un hommage aux œuvres qui pensent la planète de demain.",
   },
 ];
@@ -114,8 +115,7 @@ const homepage = () => {
           {WINGS.map((wing) => (
             <Box
               key={wing.name}
-              as="a"
-              href={wing.href}
+              asChild
               bg="#fffdf7"
               borderWidth="1px"
               borderColor="#e4d4a4"
@@ -125,12 +125,14 @@ const homepage = () => {
               transition="transform 0.2s ease, box-shadow 0.2s ease"
               _hover={{ transform: "translateY(-4px)", boxShadow: "0 12px 28px rgba(0,0,0,0.14)", borderColor: "#d8b65c" }}
             >
-              <Text fontFamily="var(--font-oi), cursive" fontSize="lg" mb="2" letterSpacing="0.04em">
-                {wing.name}
-              </Text>
-              <Text fontSize="sm" color="#5b4f3f" lineHeight="1.6">
-                {wing.description}
-              </Text>
+              <NextLink href={wing.href}>
+                <Text fontFamily="var(--font-oi), cursive" fontSize="lg" mb="2" letterSpacing="0.04em">
+                  {wing.name}
+                </Text>
+                <Text fontSize="sm" color="#5b4f3f" lineHeight="1.6">
+                  {wing.description}
+                </Text>
+              </NextLink>
             </Box>
           ))}
         </SimpleGrid>
