@@ -1,10 +1,10 @@
 import { HStack, VStack, Link, Button } from "@chakra-ui/react";
 
 const links = [
-  { name: "Accueil", href: "#home" },
-  { name: "À propos", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Contact", href: "#contact" },
+  { name: "Santé", href: "#health" },
+  { name: "Espace", href: "#space" },
+  { name: "Numérique", href: "#numeric" },
+  { name: "Environnement", href: "#environment" },
 ];
 
 const MenuLinks = ({ isMobile = false }) => {
@@ -27,21 +27,6 @@ const MenuLinks = ({ isMobile = false }) => {
           {link.name}
         </Link>
       ))}
-
-      <Button
-        bg="blue.600"
-        color="white"
-        size="sm"
-        borderRadius="full"
-        px={6}
-        _hover={{
-          transform: "translateY(-2px)",
-          shadow: "lg",
-        }}
-        transition="all 0.2s ease"
-      >
-        Get Started
-      </Button>
     </LinkComponent>
   );
 };

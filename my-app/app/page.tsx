@@ -3,6 +3,8 @@ import Logo from "./components/logo/logo";
 import MenuLinks from "./components/header/header";
 import ScamDatingAd from "./components/pub/date";
 import ScamPokerAd from "./components/pub/poker";
+import FakeCookiePopup from "./components/pub/cookies";
+import Homepage from "./components/homepage/homepage";
 
 function Home() {
   return (
@@ -31,9 +33,24 @@ function Home() {
           <MenuLinks />
         </Box>
       </Flex>
+      <Flex
+        as="content"
+        align="center"
+        justify="space-between"
+        gap="6"
+        mx="auto"
+        w="fit-content"
+        maxW="full"
+        px="6"
+        py="2"
+        paddingTop="6"
+        >
+        <Homepage />
+      </Flex>
         {/* <ScamPokerAd />
         <ScamDatingAd /> */}
-      </Box></>
+      </Box>
+      <FakeCookiePopup /></>
   );
 }
 
