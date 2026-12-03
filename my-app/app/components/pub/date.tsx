@@ -248,7 +248,7 @@ const HEARTS = [
 ];
 
 export default function ScamDatingAd({
-  easterEggSrc = "/bad-gyal.png",
+  easterEggSrc = "/kawai.png",
   easterEggAlt = "Easter egg",
 }: ScamDatingAdProps) {
   const [distance, setDistance] = useState(5);
