@@ -31,7 +31,7 @@ const Logo = () => {
       <Image
         src={easterEgg ? "/veroniquo.png" : "/logo.png"}
         alt="Logo"
-        boxSize="7em"
+        boxSize={{ base: "3.5em", md: "7em" }}
         objectFit="cover"
         borderRadius="full"
         fit="cover"

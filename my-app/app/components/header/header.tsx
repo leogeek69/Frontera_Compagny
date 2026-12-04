@@ -8,17 +8,24 @@ const links = [
   { name: "Environnement", href: "/environnement" },
 ];
 
-const MenuLinks = ({ isMobile = false }) => {
+type MenuLinksProps = {
+  isMobile?: boolean;
+  onNavigate?: () => void;
+};
+
+const MenuLinks = ({ isMobile = false, onNavigate }: MenuLinksProps) => {
   const LinkComponent = isMobile ? VStack : HStack;
 
   return (
-    <LinkComponent gap={isMobile ? 4 : 8} align="center">
+    <LinkComponent gap={isMobile ? 4 : 8} align="center" w={isMobile ? "full" : undefined}>
       {links.map((link) => (
         <Link
           key={link.name}
           asChild
           fontWeight="medium"
+          fontSize={isMobile ? "lg" : "md"}
           color="blue.600"
+          onClick={onNavigate}
           _hover={{
             color: "blue.500",
             textDecoration: "underline",
