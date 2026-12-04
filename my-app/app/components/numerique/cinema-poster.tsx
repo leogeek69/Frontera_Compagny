@@ -1,4 +1,5 @@
-import { Box, Image } from "@chakra-ui/react";
+import { Box } from "@chakra-ui/react";
+import Image from "next/image";
 
 export default function CinemaPoster() {
   return (
@@ -12,9 +13,10 @@ export default function CinemaPoster() {
       <Image
         src="/cinema.png"
         alt="Affiche parodique « Five Nights at Plantefev's », inspirée des jeux d'horreur Five Nights at Freddy's"
-        w="100%"
-        h="auto"
-        display="block"
+        width={738}
+        height={734}
+        sizes="(max-width: 420px) 100vw, 420px"
+        style={{ width: "100%", height: "auto", display: "block" }}
       />
     </Box>
   );

@@ -1,5 +1,6 @@
-import { Box, Flex, Text, Image, SimpleGrid } from "@chakra-ui/react";
+import { Box, Flex, Text, SimpleGrid } from "@chakra-ui/react";
 import NextLink from "next/link";
+import Image from "next/image";
 import ScamPokerAd from "../pub/poker";
 
 const WINGS = [
@@ -29,7 +30,14 @@ const homepage = () => {
   return (
     <Box className="museum-page">
       <Box className="homepage-hero">
-        <Image src="/musee.png" alt="Façade du musée Frontera" className="homepage-hero-image" />
+        <Image
+          src="/musee.png"
+          alt="Façade du musée Frontera"
+          fill
+          sizes="100vw"
+          priority
+          className="homepage-hero-image"
+        />
         <Box className="homepage-hero-overlay" />
         <Flex className="homepage-hero-content">
           <Text className="homepage-eyebrow">Musée National</Text>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 
 type ScamDatingAdProps = {
   easterEggSrc?: string;
@@ -90,8 +91,8 @@ export default function ScamDatingAd({
 
         <div className="sda-marquee">
           <span>
-            💘 {singles} CÉLIBATAIRES À MOINS DE 5 KM DE CHEZ TOI 💘 INSCRIPTION 100% GRATUITE* 💘 VÉRONIQUE T'A
-            ENVOYÉ UN CLIN D'ŒIL 😉 💘 TA VOISINE EST PEUT-ÊTRE INSCRITE 💘
+            💘 {singles} CÉLIBATAIRES À MOINS DE 5 KM DE CHEZ TOI 💘 INSCRIPTION 100% GRATUITE* 💘 VÉRONIQUE T&apos;A
+            ENVOYÉ UN CLIN D&apos;ŒIL 😉 💘 TA VOISINE EST PEUT-ÊTRE INSCRITE 💘
           </span>
         </div>
 
@@ -110,7 +111,7 @@ export default function ScamDatingAd({
         <div className="sda-body">
           <div className="sda-col">
             <div className="sda-alert">🔔 NOUVELLE RENCONTRE !!! 🔔</div>
-            <div className="sda-title">CÉLIB'LOVE 3000 💋</div>
+            <div className="sda-title">CÉLIB&apos;LOVE 3000 💋</div>
             <div className="sda-small">
               Le site n°1 des rencontres <b style={{ color: "#ffea00" }}>près de chez toi</b> (selon nous)
             </div>
@@ -161,7 +162,7 @@ export default function ScamDatingAd({
               💌 RÉPONDRE À VÉRONIQUE 💌
             </button>
             <div className="sda-disclaimer">
-              *Gratuit pendant 0 seconde puis 89,99 €/semaine. Véronique n'existe pas. Elle n'a jamais existé. Ceci
+              *Gratuit pendant 0 seconde puis 89,99 €/semaine. Véronique n&apos;existe pas. Elle n&apos;a jamais existé. Ceci
               est une fausse pub, évidemment.
             </div>
           </div>
@@ -170,7 +171,7 @@ export default function ScamDatingAd({
 
       {open && (
         <div className="sda-overlay" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={easterEggAlt}>
-          <img src={easterEggSrc} alt={easterEggAlt} />
+          <Image src={easterEggSrc} alt={easterEggAlt} width={1024} height={1024} priority />
         </div>
       )}
     </>

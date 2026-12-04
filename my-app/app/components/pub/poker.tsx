@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 
 type ScamPokerAdProps = {
   easterEggSrc?: string;
@@ -114,7 +115,7 @@ export default function ScamPokerAd({
 
       {open && (
         <div className="spa-overlay" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={easterEggAlt}>
-          <img src={easterEggSrc} alt={easterEggAlt} />
+          <Image src={easterEggSrc} alt={easterEggAlt} width={2139} height={2880} priority />
         </div>
       )}
     </>

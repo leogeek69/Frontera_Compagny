@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 
 type ScamCryptoAdProps = {
   easterEggSrc?: string;
@@ -129,7 +130,7 @@ export default function ScamCryptoAd({
       {open && (
         <div className="sca-overlay" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={easterEggAlt}>
           <div className="sca-overlay-card">
-            <img src={easterEggSrc} alt={easterEggAlt} />
+            <Image src={easterEggSrc} alt={easterEggAlt} width={900} height={600} priority />
             <div style={{ fontWeight: 900 }}>📸 PHOTO EXCLUSIVE (ET CONFIDENTIELLE) DE LA FUSÉE</div>
             <div style={{ fontSize: "12px", opacity: 0.75, marginTop: "6px" }}>
               (C&apos;est le musée. Il n&apos;y a jamais eu de fusée.)

@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Box, Image } from "@chakra-ui/react";
+import Image from "next/image";
+import { Box } from "@chakra-ui/react";
 
 const CLICK_WINDOW_MS = 500;
 
@@ -27,14 +28,14 @@ const Logo = () => {
   };
 
   return (
-    <Box onClick={handleClick} cursor="pointer">
+    <Box onClick={handleClick} cursor="pointer" className="logo-img-wrap">
       <Image
         src={easterEgg ? "/veroniquo.png" : "/logo.png"}
         alt="Logo"
-        boxSize={{ base: "3.5em", md: "7em" }}
-        objectFit="cover"
-        borderRadius="full"
-        fit="cover"
+        width={112}
+        height={112}
+        priority
+        className="logo-img"
       />
     </Box>
   );

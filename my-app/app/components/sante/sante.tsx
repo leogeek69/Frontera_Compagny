@@ -1,4 +1,5 @@
-import { Box, Flex, Text, Image, SimpleGrid } from "@chakra-ui/react";
+import { Box, Flex, Text, SimpleGrid } from "@chakra-ui/react";
+import Image from "next/image";
 import SmartDescription from "./smart-description";
 import ScamDatingAd from "../pub/date";
 import ScamPokerAd from "../pub/poker";
@@ -119,7 +120,7 @@ const Sante = () => {
           {HISTORY.map((item) => (
             <Flex key={item.year} className="museum-card">
               <Box className="museum-card-image">
-                <Image src={item.img} alt={item.alt} loading="lazy" />
+                <Image src={item.img} alt={item.alt} fill sizes="(max-width: 48em) 100vw, 50vw" />
               </Box>
               <Box className="museum-card-body">
                 <Text className="museum-card-year">{item.year}</Text>

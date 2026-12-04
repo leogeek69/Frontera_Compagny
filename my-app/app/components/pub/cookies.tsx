@@ -135,7 +135,7 @@ export default function FakeCookiePopup({
                   <div className="fcp-category-label">{cat.label}</div>
                   <div className="fcp-category-desc">{cat.description}</div>
                   {snapBackKey === cat.key && (
-                    <div className="fcp-snapback">😏 Ah non en fait, c'est obligatoire.</div>
+                    <div className="fcp-snapback">😏 Ah non en fait, c&apos;est obligatoire.</div>
                   )}
                 </div>
                 <button

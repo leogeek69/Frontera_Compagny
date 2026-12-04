@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 
 type ScamVirusAdProps = {
   easterEggSrc?: string;
@@ -113,7 +114,7 @@ export default function ScamVirusAd({
       {open && (
         <div className="sva-overlay" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={easterEggAlt}>
           <div className="sva-overlay-card">
-            <img src={easterEggSrc} alt={easterEggAlt} />
+            <Image src={easterEggSrc} alt={easterEggAlt} width={2139} height={2880} priority />
             <div style={{ fontWeight: 900, color: "#8fffb0" }}>✅ ANALYSE TERMINÉE — 0 VIRUS RÉEL TROUVÉ</div>
             <div style={{ fontSize: "12px", opacity: 0.75, marginTop: "6px" }}>
               (Le seul vrai danger ici, c&apos;était cette pub.)

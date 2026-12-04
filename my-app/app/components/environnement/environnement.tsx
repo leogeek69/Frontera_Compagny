@@ -1,4 +1,5 @@
-import { Box, Flex, Text, Image, SimpleGrid } from "@chakra-ui/react";
+import { Box, Flex, Text, SimpleGrid } from "@chakra-ui/react";
+import Image from "next/image";
 import ScamEcoAd from "../pub/ecolo";
 
 const HISTORY = [
@@ -116,7 +117,13 @@ const Environnement = () => {
           {HISTORY.map((item) => (
             <Flex key={item.year} className="museum-card">
               <Box className="museum-card-image">
-                <Image src={item.img} alt={item.alt} loading="lazy" />
+                <Image
+                  src={item.img}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 48em) 100vw, 50vw"
+                  unoptimized={item.img.endsWith(".svg")}
+                />
               </Box>
               <Box className="museum-card-body">
                 <Text className="museum-card-year">{item.year}</Text>
