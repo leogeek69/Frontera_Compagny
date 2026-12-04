@@ -7,7 +7,7 @@ const HISTORY = [
     title: "YouTube rejoint Google, la vidéo en ligne devient grand public",
     text:
       "Rachetée par Google un an à peine après sa création, la plateforme généralise le partage de vidéos par tous et pour tous, posant les bases d'une nouvelle culture numérique faite de contenus amateurs devenus mondiaux.",
-    img: "https://upload.wikimedia.org/wikipedia/commons/4/41/YouTube_2024_%28c%29.svg",
+    img: "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg",
     alt: "Logo de YouTube",
   },
   {
@@ -15,7 +15,7 @@ const HISTORY = [
     title: "L'iPhone invente le smartphone moderne",
     text:
       "En réunissant téléphone, ordinateur de poche et écran tactile dans un seul objet, le premier iPhone d'Apple redéfinit l'usage quotidien du numérique et ouvre la voie à l'informatique mobile généralisée.",
-    img: "https://upload.wikimedia.org/wikipedia/commons/5/5f/IPhone_2G_Original.jpg",
+    img: "https://upload.wikimedia.org/wikipedia/commons/6/6d/First_iPhone_Macworld_2007_DSCF1286.agr.jpg",
     alt: "Premier iPhone, 2007",
   },
   {
@@ -31,7 +31,7 @@ const HISTORY = [
     title: "Un jeu vidéo indépendant devient un phénomène mondial",
     text:
       "Développé seul par Scott Cawthon, Five Nights at Freddy's s'impose en quelques semaines comme l'un des plus grands succès viraux nés directement d'Internet, montrant la puissance culturelle du jeu vidéo indépendant à l'ère du numérique.",
-    img: "https://upload.wikimedia.org/wikipedia/commons/8/8b/Five_Nights_at_Freddy%27s_logo.png",
+    img: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Five_Nights_at_Freddy%27s.svg",
     alt: "Logo de Five Nights at Freddy's",
   },
   {
@@ -39,7 +39,7 @@ const HISTORY = [
     title: "AlphaGo bat un champion du monde de go",
     text:
       "Le programme d'intelligence artificielle AlphaGo, développé par DeepMind, remporte quatre parties sur cinq face au champion Lee Sedol — un tournant dans l'histoire de l'intelligence artificielle appliquée.",
-    img: "https://upload.wikimedia.org/wikipedia/commons/7/7f/Go_board_part.jpg",
+    img: "https://upload.wikimedia.org/wikipedia/commons/4/4b/Plateau_de_jeu_de_go_%C3%A9pais.jpg",
     alt: "Plateau de jeu de go",
   },
   {
