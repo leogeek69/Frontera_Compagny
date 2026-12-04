@@ -9,7 +9,6 @@ import MenuLinks from "./header";
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // Ferme le menu mobile si l'écran repasse en desktop pendant qu'il est ouvert.
   useEffect(() => {
     const mql = window.matchMedia("(min-width: 48em)");
     const close = () => setIsOpen(false);
@@ -38,12 +37,10 @@ const Navbar = () => {
       >
         <Logo />
 
-        {/* Menu desktop */}
         <Box display={{ base: "none", md: "block" }}>
           <MenuLinks />
         </Box>
 
-        {/* Bouton burger mobile */}
         <IconButton
           aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={isOpen}
@@ -57,7 +54,6 @@ const Navbar = () => {
         </IconButton>
       </Flex>
 
-      {/* Rideau cliquable pour fermer le menu mobile */}
       {isOpen && (
         <Box
           position="fixed"
@@ -68,7 +64,6 @@ const Navbar = () => {
         />
       )}
 
-      {/* Panneau du menu mobile */}
       {isOpen && (
         <Box
           display={{ base: "block", md: "none" }}

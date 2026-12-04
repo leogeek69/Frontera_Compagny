@@ -1,8 +1,6 @@
 import { Box, Flex, Text, SimpleGrid } from "@chakra-ui/react";
 import Image from "next/image";
 import SmartDescription from "./smart-description";
-import ScamDatingAd from "../pub/date";
-import ScamPokerAd from "../pub/poker";
 
 const HISTORY = [
   {
@@ -87,9 +85,9 @@ const FUTURE = [
   {
     year: "2046",
     inv: "Inv. 2046-01",
-    title: "La chaussette thérapeutique autonome",
+    title: "Le vêtement thérapeutique autonome",
     text:
-      "Elle ajusterait seule sa compression et sa température selon le pouls du marcheur. Une note manuscrite dans les archives du musée prétend qu'un prototype aurait discrètement circulé chez Decathlon dès les années 2020 — mais la mémoire du musée s'efface déjà, et rien ne le confirme plus.",
+      "Un textile capable d'ajuster seul sa compression et sa température selon le pouls de son porteur. Les plans d'origine se sont en grande partie perdus — la mémoire du musée s'efface déjà, et il ne reste de ce prototype qu'une description incomplète.",
   },
 ];
 
@@ -103,13 +101,11 @@ const Sante = () => {
           Bienvenue dans l&apos;aile Santé du musée Frontera. Quarante années d&apos;inventions, de 2006 à 2046 :
           une première salle rassemble celles qui ont déjà eu lieu, la suivante celles que la mémoire du musée
           s&apos;efforce encore de retenir avant qu&apos;elles ne s&apos;effacent — et une dernière vitrine, bien
-          réelle cette fois, montre comment une simple fiche produit peut, elle aussi, se réinventer.
+          réelle cette fois, montre comment une simple fiche produit peut, elle aussi, se réinventer au service
+          du sport et de la santé.
         </Text>
       </Box>
 
-      <ScamDatingAd />
-
-      {/* Section 1 — Histoire réelle */}
       <Box className="museum-shell museum-section">
         <Text className="museum-section-label">Salle permanente — 2006 → 2025</Text>
         <Text className="museum-section-title museum-section-title--history">
@@ -132,9 +128,6 @@ const Sante = () => {
         </SimpleGrid>
       </Box>
 
-      <ScamPokerAd />
-
-      {/* Section 2 — Avancées imaginaires */}
       <Box className="museum-shell museum-section">
         <Text className="museum-section-label">Cabinet des curiosités futures — 2026 → 2046</Text>
         <Text className="museum-section-title">
@@ -162,12 +155,7 @@ const Sante = () => {
         </SimpleGrid>
       </Box>
 
-      <ScamDatingAd />
-
-      {/* Section 3 — Démonstrateur Decathlon */}
       <SmartDescription />
-
-      <ScamPokerAd />
     </Box>
   );
 };

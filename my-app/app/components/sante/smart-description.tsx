@@ -83,15 +83,16 @@ export default function SmartDescription() {
 
   return (
     <Box className="vitrine">
-      <Text className="museum-section-label">Exposition temporaire</Text>
+      <Text className="museum-section-label">Exposition partenaire — Decathlon</Text>
       <Text className="museum-section-title">La Vitrine Caméléon</Text>
       <Text className="vitrine-intro">
-        Une collaboration imaginée avec Decathlon : la même vitrine, mais une interface qui change entièrement de
-        nature selon l&apos;objet qu&apos;elle présente. D&apos;un côté une paire de chaussettes, de l&apos;autre un
-        vélo gravel technique — regardez la fiche se transformer.
+        Présentée en partenariat avec Decathlon, cette vitrine illustre une innovation numérique au service de la
+        pratique sportive : une même fiche produit, capable de changer de nature selon l&apos;équipement
+        qu&apos;elle présente et le public qui la consulte. D&apos;un côté une paire de chaussettes de sport, de
+        l&apos;autre un vélo gravel technique — observez la fiche s&apos;adapter, de la lecture grand public à la
+        fiche technique détaillée, pour rendre l&apos;équipement sportif plus clair pour toutes et tous.
       </Text>
 
-      {/* Contrôles */}
       <Flex className="vitrine-controls">
         {(Object.keys(PRODUCTS) as ProductKey[]).map((key) => (
           <button
@@ -120,7 +121,6 @@ export default function SmartDescription() {
         ))}
       </Flex>
 
-      {/* Fiche produit, change de forme selon le produit */}
       <Box aria-live="polite" as="section" aria-label={`Fiche produit : ${p.name}`}>
         <Flex className={`vitrine-header ${isBike ? "vitrine-header--bike" : ""}`}>
           <Box className={`vitrine-visual ${isBike ? "vitrine-visual--bike" : ""}`}>{isBike ? "🚲" : "🧦"}</Box>
@@ -138,7 +138,6 @@ export default function SmartDescription() {
           {mode === "simple" ? p.pitchSimple : p.pitchExpert}
         </Text>
 
-        {/* Tailles & couleurs : toujours présent, mais mise en avant différente */}
         <SimpleGrid columns={{ base: 1, md: 2 }} gap="6" mb="6">
           <Box>
             <Text className="vitrine-field-label">
@@ -165,7 +164,6 @@ export default function SmartDescription() {
           </Box>
         </SimpleGrid>
 
-        {/* Zone spécifique vélo : fiche technique étendue */}
         {isBike && p.specs && (
           <Box mb="6">
             <Text className="vitrine-field-label">Caractéristiques techniques</Text>

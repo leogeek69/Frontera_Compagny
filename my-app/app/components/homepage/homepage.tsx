@@ -1,7 +1,6 @@
 import { Box, Flex, Text, SimpleGrid } from "@chakra-ui/react";
 import NextLink from "next/link";
 import Image from "next/image";
-import ScamPokerAd from "../pub/poker";
 
 const WINGS = [
   {
@@ -59,7 +58,6 @@ const homepage = () => {
         </Box>
       </Flex>
 
-      {/* Les ailes du musée */}
       <Box className="homepage-wings-section">
         <Text className="museum-title">Les ailes du musée</Text>
         <Box className="museum-divider" />
@@ -75,7 +73,6 @@ const homepage = () => {
           ))}
         </SimpleGrid>
       </Box>
-      <ScamPokerAd />
     </Box>
   );
 };

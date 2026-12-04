@@ -1,6 +1,5 @@
 import { Box, Flex, Text, SimpleGrid } from "@chakra-ui/react";
 import Image from "next/image";
-import ScamEcoAd from "../pub/ecolo";
 
 const HISTORY = [
   {
@@ -87,7 +86,7 @@ const FUTURE = [
     inv: "Inv. 2046-01",
     title: "Le compost universel",
     text:
-      "Chaque foyer disposerait d'un composteur capable de transformer n'importe quel déchet organique en terreau en quelques heures. Une note du musée affirme qu'un certain Romain en aurait bricolé un prototype dans son jardin dès les années 2020 — mais la mémoire du musée s'efface déjà, et rien ne le confirme plus.",
+      "Chaque foyer disposerait d'un composteur capable de transformer n'importe quel déchet organique en terreau en quelques heures. Les premiers essais remonteraient aux années 2020, mais la mémoire du musée s'efface déjà, et le détail de ces prototypes initiaux s'est perdu.",
   },
 ];
 
@@ -104,9 +103,6 @@ const Environnement = () => {
         </Text>
       </Box>
 
-      <ScamEcoAd />
-
-      {/* Section 1 — Histoire réelle */}
       <Box className="museum-shell museum-section">
         <Text className="museum-section-label">Salle permanente — 2006 → 2025</Text>
         <Text className="museum-section-title museum-section-title--history">
@@ -135,7 +131,6 @@ const Environnement = () => {
         </SimpleGrid>
       </Box>
 
-      {/* Section 2 — Avancées imaginaires */}
       <Box className="museum-shell museum-section">
         <Text className="museum-section-label">Cabinet des curiosités futures — 2026 → 2046</Text>
         <Text className="museum-section-title">
@@ -162,8 +157,6 @@ const Environnement = () => {
           ))}
         </SimpleGrid>
       </Box>
-
-      <ScamEcoAd />
     </Box>
   );
 };

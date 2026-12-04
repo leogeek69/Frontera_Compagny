@@ -1,6 +1,5 @@
 import { Box, Flex, Text, SimpleGrid } from "@chakra-ui/react";
 import Image from "next/image";
-import ScamCryptoAd from "../pub/crypto";
 
 const HISTORY = [
   {
@@ -87,7 +86,7 @@ const FUTURE = [
     inv: "Inv. 2046-01",
     title: "Le signal",
     text:
-      "Un motif radio d'origine non naturelle serait capté en direction d'une étoile proche. Une archive corrompue du musée prétend qu'une antenne artisanale montée par un certain Romain, dans son jardin, l'aurait détecté en premier — mais la mémoire du musée s'efface déjà, et rien ne le confirme plus.",
+      "Un motif radio d'origine non naturelle serait capté en direction d'une étoile proche. Les circonstances exactes de sa détection se sont perdues — la mémoire du musée s'efface déjà, et l'archive qui en parlait est désormais incomplète.",
   },
 ];
 
@@ -104,9 +103,6 @@ const Espace = () => {
         </Text>
       </Box>
 
-      <ScamCryptoAd />
-
-      {/* Section 1 — Histoire réelle */}
       <Box className="museum-shell museum-section">
         <Text className="museum-section-label">Salle permanente — 2006 → 2025</Text>
         <Text className="museum-section-title museum-section-title--history">
@@ -129,7 +125,6 @@ const Espace = () => {
         </SimpleGrid>
       </Box>
 
-      {/* Section 2 — Avancées imaginaires */}
       <Box className="museum-shell museum-section">
         <Text className="museum-section-label">Cabinet des curiosités futures — 2026 → 2046</Text>
         <Text className="museum-section-title">
@@ -156,8 +151,6 @@ const Espace = () => {
           ))}
         </SimpleGrid>
       </Box>
-
-      <ScamCryptoAd />
     </Box>
   );
 };
