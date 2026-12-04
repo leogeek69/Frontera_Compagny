@@ -5,6 +5,7 @@ import { Flex, Box } from "@chakra-ui/react";
 import { Provider } from "./components/provider";
 import Logo from "./components/logo/logo";
 import MenuLinks from "./components/header/header";
+import "./globals.css";
 
 const oi = Oi({
   weight: "400",

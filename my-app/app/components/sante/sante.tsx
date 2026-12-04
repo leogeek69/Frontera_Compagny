@@ -94,13 +94,11 @@ const FUTURE = [
 
 const Sante = () => {
   return (
-    <Box bg="#f6f1e7" color="#241f1a">
-      <Box maxW="1100px" mx="auto" px="6" pt={{ base: "14", md: "20" }} pb="6">
-        <Text fontFamily="var(--font-oi), cursive" textAlign="center" fontSize={{ base: "2xl", md: "3xl" }} letterSpacing="0.08em" mb="2">
-          Santé
-        </Text>
-        <Box w="80px" h="2px" bg="#d8b65c" mx="auto" mb="10" />
-        <Text fontSize={{ base: "sm", md: "lg" }} lineHeight="1.6" maxW="820px" mx="auto" textAlign="center">
+    <Box className="museum-page">
+      <Box className="museum-shell museum-hero">
+        <Text className="museum-title">Santé</Text>
+        <Box className="museum-divider" />
+        <Text className="museum-intro">
           Bienvenue dans l&apos;aile Santé du musée Frontera. Quarante années d&apos;inventions, de 2006 à 2046 :
           une première salle rassemble celles qui ont déjà eu lieu, la suivante celles que la mémoire du musée
           s&apos;efforce encore de retenir avant qu&apos;elles ne s&apos;effacent — et une dernière vitrine, bien
@@ -108,40 +106,25 @@ const Sante = () => {
         </Text>
       </Box>
 
-        <ScamDatingAd/>
+      <ScamDatingAd />
 
       {/* Section 1 — Histoire réelle */}
-      <Box maxW="1100px" mx="auto" px="6" py={{ base: "10", md: "14" }}>
-        <Text fontSize="xs" letterSpacing="0.3em" textTransform="uppercase" color="#8a6d1f" textAlign="center" mb="2">
-          Salle permanente — 2006 → 2025
-        </Text>
-        <Text fontFamily="var(--font-oi), cursive" textAlign="center" fontSize={{ base: "xl", md: "2xl" }} letterSpacing="0.06em" mb="10">
+      <Box className="museum-shell museum-section">
+        <Text className="museum-section-label">Salle permanente — 2006 → 2025</Text>
+        <Text className="museum-section-title museum-section-title--history">
           Les inventions qui ont déjà changé la santé
         </Text>
 
         <SimpleGrid columns={{ base: 1, md: 2 }} gap="8">
           {HISTORY.map((item) => (
-            <Flex
-              key={item.year}
-              direction="column"
-              bg="#fffdf7"
-              borderWidth="1px"
-              borderColor="#e4d4a4"
-              overflow="hidden"
-            >
-              <Box h="200px" overflow="hidden" bg="#ece3cc">
-                <Image src={item.img} alt={item.alt} w="100%" h="100%" objectFit="cover" loading="lazy" />
+            <Flex key={item.year} className="museum-card">
+              <Box className="museum-card-image">
+                <Image src={item.img} alt={item.alt} loading="lazy" />
               </Box>
-              <Box p="5">
-                <Text fontSize="xs" letterSpacing="0.1em" textTransform="uppercase" color="#8a6d1f" mb="1">
-                  {item.year}
-                </Text>
-                <Text fontFamily="var(--font-oi), cursive" fontSize="md" mb="2">
-                  {item.title}
-                </Text>
-                <Text fontSize="sm" lineHeight="1.6" color="#3a332a">
-                  {item.text}
-                </Text>
+              <Box className="museum-card-body">
+                <Text className="museum-card-year">{item.year}</Text>
+                <Text className="museum-card-title">{item.title}</Text>
+                <Text className="museum-card-text">{item.text}</Text>
               </Box>
             </Flex>
           ))}
@@ -151,47 +134,27 @@ const Sante = () => {
       <ScamPokerAd />
 
       {/* Section 2 — Avancées imaginaires */}
-      <Box maxW="1100px" mx="auto" px="6" py={{ base: "10", md: "14" }}>
-        <Text fontSize="xs" letterSpacing="0.3em" textTransform="uppercase" color="#8a6d1f" textAlign="center" mb="2">
-          Cabinet des curiosités futures — 2026 → 2046
-        </Text>
-        <Text fontFamily="var(--font-oi), cursive" textAlign="center" fontSize={{ base: "xl", md: "2xl" }} letterSpacing="0.06em" mb="3">
+      <Box className="museum-shell museum-section">
+        <Text className="museum-section-label">Cabinet des curiosités futures — 2026 → 2046</Text>
+        <Text className="museum-section-title">
           Les avancées que l&apos;avenir nous réserve (peut-être)
         </Text>
-        <Text fontSize="sm" color="#5b4f3f" textAlign="center" maxW="760px" mx="auto" mb="10">
+        <Text className="museum-section-subtitle">
           Ici, le musée Frontera s&apos;autorise une pointe de fiction : des pièces qui n&apos;existent pas encore,
           datées jusqu&apos;en 2046 — année où, dit-on, nos souvenirs du futur commencent déjà à s&apos;effacer.
         </Text>
 
         <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap="6">
           {FUTURE.map((item) => (
-            <Flex key={item.year} direction="column" bg="#fffdf7" borderWidth="1px" borderColor="#e4d4a4">
-              <Flex
-                h="120px"
-                align="center"
-                justify="center"
-                bg="repeating-linear-gradient(45deg, #ece3cc, #ece3cc 10px, #f6f1e7 10px, #f6f1e7 20px)"
-                fontSize="3xl"
-                borderBottomWidth="1px"
-                borderColor="#e4d4a4"
-              >
-                🔮
-              </Flex>
-              <Box p="5">
-                <Flex justify="space-between" mb="1">
-                  <Text fontSize="xs" letterSpacing="0.08em" textTransform="uppercase" color="#8a6d1f">
-                    {item.year}
-                  </Text>
-                  <Text fontSize="10px" color="#b0a378">
-                    {item.inv}
-                  </Text>
+            <Flex key={item.year} className="museum-future-card">
+              <Flex className="museum-future-icon">🔮</Flex>
+              <Box className="museum-card-body">
+                <Flex className="museum-future-header">
+                  <Text className="museum-card-year">{item.year}</Text>
+                  <Text className="museum-future-inv">{item.inv}</Text>
                 </Flex>
-                <Text fontFamily="var(--font-oi), cursive" fontSize="md" mb="2">
-                  {item.title}
-                </Text>
-                <Text fontSize="sm" lineHeight="1.6" color="#3a332a">
-                  {item.text}
-                </Text>
+                <Text className="museum-card-title">{item.title}</Text>
+                <Text className="museum-card-text">{item.text}</Text>
               </Box>
             </Flex>
           ))}
@@ -201,9 +164,7 @@ const Sante = () => {
       <ScamDatingAd />
 
       {/* Section 3 — Démonstrateur Decathlon */}
-      <Box py={{ base: "4", md: "6" }}>
-        <SmartDescription />
-      </Box>
+      <SmartDescription />
 
       <ScamPokerAd />
     </Box>

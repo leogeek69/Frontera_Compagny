@@ -82,71 +82,38 @@ export default function SmartDescription() {
   const isBike = product === "velo";
 
   return (
-    <Box
-      maxW="1100px"
-      mx="auto"
-      px="6"
-      py={{ base: "10", md: "14" }}
-      bg="#fffdf7"
-      borderWidth="1px"
-      borderColor="#e4d4a4"
-    >
-      <Text fontSize={{ base: "xs", md: "sm" }} letterSpacing="0.3em" textTransform="uppercase" color="#8a6d1f" mb="2" textAlign="center">
-        Exposition temporaire
-      </Text>
-      <Text fontFamily="var(--font-oi), cursive" textAlign="center" fontSize={{ base: "xl", md: "2xl" }} letterSpacing="0.06em" mb="3">
-        La Vitrine Caméléon
-      </Text>
-      <Text fontSize={{ base: "sm", md: "md" }} lineHeight="1.7" color="#5b4f3f" maxW="760px" mx="auto" textAlign="center" mb="8">
+    <Box className="vitrine">
+      <Text className="museum-section-label">Exposition temporaire</Text>
+      <Text className="museum-section-title">La Vitrine Caméléon</Text>
+      <Text className="vitrine-intro">
         Une collaboration imaginée avec Decathlon : la même vitrine, mais une interface qui change entièrement de
         nature selon l&apos;objet qu&apos;elle présente. D&apos;un côté une paire de chaussettes, de l&apos;autre un
         vélo gravel technique — regardez la fiche se transformer.
       </Text>
 
       {/* Contrôles */}
-      <Flex justify="center" gap="3" wrap="wrap" mb="2">
+      <Flex className="vitrine-controls">
         {(Object.keys(PRODUCTS) as ProductKey[]).map((key) => (
           <button
             key={key}
             type="button"
             aria-pressed={product === key}
             onClick={() => setProduct(key)}
-            style={{
-              fontFamily: "var(--font-roboto-condensed), system-ui, sans-serif",
-              padding: "8px 18px",
-              borderRadius: "999px",
-              border: "1px solid #d8b65c",
-              background: product === key ? "#d8b65c" : "transparent",
-              color: product === key ? "#241f1a" : "#8a6d1f",
-              fontWeight: 600,
-              fontSize: "13px",
-              cursor: "pointer",
-            }}
+            className={`vitrine-btn ${product === key ? "vitrine-btn--active" : ""}`}
           >
             {key === "chaussettes" ? "🧦 Chaussettes de sport" : "🚲 Vélo gravel"}
           </button>
         ))}
       </Flex>
 
-      <Flex justify="center" gap="2" wrap="wrap" mb="8">
+      <Flex className="vitrine-modes">
         {(["simple", "expert"] as Mode[]).map((m) => (
           <button
             key={m}
             type="button"
             aria-pressed={mode === m}
             onClick={() => setMode(m)}
-            style={{
-              fontFamily: "var(--font-roboto-condensed), system-ui, sans-serif",
-              padding: "5px 14px",
-              borderRadius: "999px",
-              border: "1px dashed #c9b88a",
-              background: mode === m ? "#241f1a" : "transparent",
-              color: mode === m ? "#f6f1e7" : "#8a6d1f",
-              fontWeight: 500,
-              fontSize: "11.5px",
-              letterSpacing: "0.04em",
-              cursor: "pointer",
-            }}
+            className={`vitrine-btn-sm ${mode === m ? "vitrine-btn-sm--active" : ""}`}
           >
             {m === "simple" ? "Lecture vulgarisée" : "Fiche technique"}
           </button>
@@ -155,66 +122,42 @@ export default function SmartDescription() {
 
       {/* Fiche produit, change de forme selon le produit */}
       <Box aria-live="polite" as="section" aria-label={`Fiche produit : ${p.name}`}>
-        <Flex direction={{ base: "column", md: isBike ? "column" : "row" }} align="center" gap="6" mb="6">
-          <Box
-            flexShrink="0"
-            w={{ base: "140px", md: isBike ? "100%" : "180px" }}
-            h={isBike ? { base: "160px", md: "220px" } : { base: "140px", md: "180px" }}
-            bg="#f6f1e7"
-            borderWidth="1px"
-            borderColor="#e4d4a4"
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            fontSize={isBike ? "5xl" : "4xl"}
-          >
-            {isBike ? "🚲" : "🧦"}
-          </Box>
-          <Box textAlign={{ base: "center", md: isBike ? "center" : "left" }}>
-            <Text fontSize="xs" letterSpacing="0.15em" textTransform="uppercase" color="#8a6d1f">
-              {p.brand}
-            </Text>
-            <Text fontFamily="var(--font-oi), cursive" fontSize={{ base: "lg", md: "xl" }} mt="1">
-              {p.name}
-            </Text>
-            <Text fontSize="sm" color="#5b4f3f" mt="1">
-              {p.tagline}
-            </Text>
-            <Text fontSize={{ base: "xl", md: "2xl" }} fontWeight="bold" color="#241f1a" mt="2">
-              {p.price}{" "}
-              <Text as="span" fontSize="sm" fontWeight="normal" color="#8a6d1f">
-                — {p.priceNote}
-              </Text>
+        <Flex className={`vitrine-header ${isBike ? "vitrine-header--bike" : ""}`}>
+          <Box className={`vitrine-visual ${isBike ? "vitrine-visual--bike" : ""}`}>{isBike ? "🚲" : "🧦"}</Box>
+          <Box className={`vitrine-info ${isBike ? "vitrine-info--bike" : ""}`}>
+            <Text className="vitrine-brand">{p.brand}</Text>
+            <Text className="vitrine-name">{p.name}</Text>
+            <Text className="vitrine-tagline">{p.tagline}</Text>
+            <Text className="vitrine-price">
+              {p.price} <Text as="span" className="vitrine-price-note">— {p.priceNote}</Text>
             </Text>
           </Box>
         </Flex>
 
-        <Text fontSize={{ base: "sm", md: "md" }} lineHeight="1.7" mb="6" maxW="760px" mx={isBike ? "auto" : undefined} textAlign={isBike ? "center" : "left"}>
+        <Text className={`vitrine-pitch ${isBike ? "vitrine-pitch--bike" : ""}`}>
           {mode === "simple" ? p.pitchSimple : p.pitchExpert}
         </Text>
 
         {/* Tailles & couleurs : toujours présent, mais mise en avant différente */}
         <SimpleGrid columns={{ base: 1, md: 2 }} gap="6" mb="6">
           <Box>
-            <Text fontSize="xs" letterSpacing="0.1em" textTransform="uppercase" color="#8a6d1f" mb="2">
+            <Text className="vitrine-field-label">
               {isBike ? "Guide des tailles (cadre)" : "Tailles disponibles"}
             </Text>
             <Wrap>
               {p.sizes.map((s) => (
-                <Box key={s} px="3" py="1.5" borderWidth="1px" borderColor="#d8b65c" fontSize="sm">
+                <Box key={s} className="vitrine-chip">
                   {s}
                 </Box>
               ))}
             </Wrap>
           </Box>
           <Box>
-            <Text fontSize="xs" letterSpacing="0.1em" textTransform="uppercase" color="#8a6d1f" mb="2">
-              Coloris
-            </Text>
+            <Text className="vitrine-field-label">Coloris</Text>
             <Wrap>
               {p.colors.map((c) => (
-                <Flex key={c.label} align="center" gap="2" px="3" py="1.5" borderWidth="1px" borderColor="#e4d4a4" fontSize="sm">
-                  <Box w="14px" h="14px" borderRadius="full" bg={c.hex} borderWidth="1px" borderColor="#c9b88a" />
+                <Flex key={c.label} className="vitrine-color-chip">
+                  <Box className="vitrine-swatch" style={{ background: c.hex }} />
                   {c.label}
                 </Flex>
               ))}
@@ -225,24 +168,14 @@ export default function SmartDescription() {
         {/* Zone spécifique vélo : fiche technique étendue */}
         {isBike && p.specs && (
           <Box mb="6">
-            <Text fontSize="xs" letterSpacing="0.1em" textTransform="uppercase" color="#8a6d1f" mb="2">
-              Caractéristiques techniques
-            </Text>
-            <Box as="dl" borderWidth="1px" borderColor="#e4d4a4">
-              {p.specs.map((s, i) => (
-                <Flex
-                  key={s.label}
-                  justify="space-between"
-                  px="4"
-                  py="2.5"
-                  borderTopWidth={i === 0 ? "0" : "1px"}
-                  borderColor="#e4d4a4"
-                  fontSize="sm"
-                >
-                  <Text as="dt" color="#5b4f3f">
+            <Text className="vitrine-field-label">Caractéristiques techniques</Text>
+            <Box as="dl" className="vitrine-specs">
+              {p.specs.map((s) => (
+                <Flex key={s.label} className="vitrine-spec-row">
+                  <Text as="dt" className="vitrine-spec-label">
                     {s.label}
                   </Text>
-                  <Text as="dd" fontWeight="600">
+                  <Text as="dd" className="vitrine-spec-value">
                     {s.value}
                   </Text>
                 </Flex>
@@ -253,10 +186,8 @@ export default function SmartDescription() {
 
         <SimpleGrid columns={{ base: 1, md: 2 }} gap="6" mb="2">
           <Box>
-            <Text fontSize="xs" letterSpacing="0.1em" textTransform="uppercase" color="#8a6d1f" mb="2">
-              {isBike ? "Disponibilité & atelier" : "L'essentiel"}
-            </Text>
-            <Box as="ul" fontSize="sm" lineHeight="1.7" color="#3a332a" pl="4">
+            <Text className="vitrine-field-label">{isBike ? "Disponibilité & atelier" : "L'essentiel"}</Text>
+            <Box as="ul" className="vitrine-list">
               {p.bullets.map((b) => (
                 <Box as="li" key={b}>
                   {b}
@@ -265,10 +196,8 @@ export default function SmartDescription() {
             </Box>
           </Box>
           <Box>
-            <Text fontSize="xs" letterSpacing="0.1em" textTransform="uppercase" color="#8a6d1f" mb="2">
-              Pour aller avec
-            </Text>
-            <Box as="ul" fontSize="sm" lineHeight="1.7" color="#3a332a" pl="4">
+            <Text className="vitrine-field-label">Pour aller avec</Text>
+            <Box as="ul" className="vitrine-list">
               {p.accessories.map((a) => (
                 <Box as="li" key={a}>
                   {a}
